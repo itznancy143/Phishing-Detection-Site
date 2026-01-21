@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Phishing Detection System</title>
+    <link rel="stylesheet" href="../Static/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo & Title -->
+            <div class="login-header">
+                <h1>🛡️</h1>
+                <h2>Phishing Detection</h2>
+                <p class="login-subtitle">Create Account</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="login-form" onsubmit="handleRegister(event)">
+                <!-- Full Name Field -->
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input 
+                            type="text" 
+                            id="fullname" 
+                            name="fullname" 
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            required
+                            autocomplete="email">
+                    </div>
+                </div>
+
+                <!-- Username Field -->
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input 
+                            type="text" 
+                            id="regUsername" 
+                            name="username" 
+                            placeholder="Choose a username"
+                            required
+                            minlength="3">
+                    </div>
+                    <small style="color: #cbd5e1; margin-top: 5px;">Minimum 3 characters</small>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input 
+                            type="password" 
+                            id="regPassword" 
+                            name="password" 
+                            placeholder="Create a strong password"
+                            required
+                            minlength="6">
+                        <button type="button" class="toggle-password" onclick="toggleRegPassword()">👁️</button>
+                    </div>
+                    <small style="color: #cbd5e1; margin-top: 5px;">Minimum 6 characters, include letters and numbers</small>
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirm_password" 
+                            placeholder="Confirm your password"
+                            required>
+                        <button type="button" class="toggle-password" onclick="toggleConfirmPassword()">👁️</button>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <label class="remember-me" style="margin: 15px 0;">
+                    <input type="checkbox" name="terms" id="terms" required>
+                    <span>I agree to the Terms & Conditions</span>
+                </label>
+
+                <!-- Error Message -->
+                <div id="registerError" class="error-message hidden"></div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary btn-large">Create Account</button>
+            </form>
+
+            <!-- Divider -->
+            <div class="form-divider">
+                <span>Already have an account?</span>
+            </div>
+
+            <!-- Login Link -->
+            <button type="button" class="btn btn-secondary btn-large" onclick="goToLogin()">Login Here</button>
+
+            <!-- Info -->
+            <div class="security-info">
+                <p>🔐 Your data is protected and encrypted</p>
+                <p>We never share your information</p>
+            </div>
+        </div>
+
+        <!-- Background Decoration -->
+        <div class="login-background">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <script src="../Static/script.js"></script>
+</body>
+</html>

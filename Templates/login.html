@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Phishing Detection System</title>
+    <link rel="stylesheet" href="../Static/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo & Title -->
+            <div class="login-header">
+                <h1>🛡️</h1>
+                <h2>Phishing Detection</h2>
+                <p class="login-subtitle">Secure Login</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
+                <!-- Username Field -->
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="Enter your username or email"
+                            required
+                            autocomplete="username">
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password">
+                        <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember" id="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <!-- Error Message -->
+                <div id="loginError" class="error-message hidden"></div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary btn-large">Login</button>
+            </form>
+
+            <!-- Divider -->
+            <div class="form-divider">
+                <span>New user?</span>
+            </div>
+
+            <!-- Signup Link -->
+            <button type="button" class="btn btn-secondary btn-large" onclick="goToSignup()">Create Account</button>
+
+            <!-- Security Info -->
+            <div class="security-info">
+                <p>🔐 Your login is protected with SSL encryption</p>
+                <p>Never share your password with anyone</p>
+            </div>
+        </div>
+
+        <!-- Background Decoration -->
+        <div class="login-background">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <script src="../Static/script.js"></script>
+</body>
+</html>

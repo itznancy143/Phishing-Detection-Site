@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Phishing Detection System</title>
+    <link rel="stylesheet" href="../Static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛡️ Phishing Detection System</h1>
+                <p class="subtitle">Analysis Results</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Result Summary Card -->
+            <section class="detection-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2>Analysis Result Summary</h2>
+                    <button class="btn btn-secondary" style="width: auto; padding: 8px 16px;" onclick="goBackToDashboard()">← Back to Dashboard</button>
+                </div>
+
+                <!-- Analyzed Input -->
+                <div style="background: #0f172a; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 3px solid #2563eb;">
+                    <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 5px;">ANALYZED INPUT:</p>
+                    <p id="analyzedInput" style="word-break: break-all; color: #e2e8f0; font-family: 'Courier New', monospace;">Loading...</p>
+                </div>
+
+                <!-- Risk Score Section -->
+                <div class="results-grid">
+                    <div class="result-item">
+                        <h4>Overall Risk Score</h4>
+                        <div class="risk-meter">
+                            <div id="resultRiskBar" class="risk-bar"></div>
+                            <span id="resultRiskValue" class="risk-value">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <h4>Classification</h4>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <p id="resultClassification" style="font-size: 18px; font-weight: 600;">-</p>
+                            <span id="resultBadge" class="status-badge"></span>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <h4>Analysis Type</h4>
+                        <p id="analysisType" style="font-size: 18px; font-weight: 600; color: #f1f5f9;">URL Analysis</p>
+                    </div>
+
+                    <div class="result-item">
+                        <h4>Timestamp</h4>
+                        <p id="resultTimestamp" style="font-size: 14px; color: #cbd5e1;">Just now</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Findings -->
+            <section class="detection-card">
+                <h2>Detailed Findings</h2>
+                <p class="description">Security indicators detected in your analysis</p>
+                
+                <div class="findings-list" id="resultFindings">
+                    <p style="text-align: center; color: #cbd5e1;">Loading findings...</p>
+                </div>
+            </section>
+
+            <!-- Risk Indicators -->
+            <section class="detection-card">
+                <h2>Risk Breakdown</h2>
+                <p class="description">Detailed risk assessment by category</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="background: #0f172a; padding: 15px; border-radius: 8px; border-left: 3px solid #ef4444;">
+                        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 8px;">⚠️ CRITICAL RISKS</p>
+                        <p id="criticalRisks" style="font-size: 20px; font-weight: 700; color: #fca5a5;">0</p>
+                    </div>
+                    
+                    <div style="background: #0f172a; padding: 15px; border-radius: 8px; border-left: 3px solid #f59e0b;">
+                        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 8px;">⚠️ WARNINGS</p>
+                        <p id="warningRisks" style="font-size: 20px; font-weight: 700; color: #fcd34d;">0</p>
+                    </div>
+                    
+                    <div style="background: #0f172a; padding: 15px; border-radius: 8px; border-left: 3px solid #22c55e;">
+                        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 8px;">✓ POSITIVE INDICATORS</p>
+                        <p id="positiveIndicators" style="font-size: 20px; font-weight: 700; color: #86efac;">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendations -->
+            <section class="detection-card">
+                <h2>Recommendations</h2>
+                <p class="description">Suggested actions based on analysis results</p>
+                
+                <ul id="resultRecommendations" class="recommendations-list">
+                    <li>Loading recommendations...</li>
+                </ul>
+            </section>
+
+            <!-- Safety Tips -->
+            <section class="detection-card">
+                <h2>💡 Safety Tips</h2>
+                <p class="description">General phishing prevention best practices</p>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>Verify the Sender</h3>
+                        <p>Always double-check the sender's email address carefully. Phishers often use addresses similar to legitimate companies.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>Check URLs</h3>
+                        <p>Hover over links before clicking to see the actual destination. The URL in the status bar should match the link text.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>Avoid Clicking Links</h3>
+                        <p>Instead of clicking email links, navigate directly to websites by typing the URL in your browser.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>Look for HTTPS</h3>
+                        <p>Ensure websites use HTTPS encryption (padlock icon) before entering any sensitive information.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>Report Suspicious Emails</h3>
+                        <p>Report phishing attempts to your email provider or company's IT department immediately.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>Update Security Software</h3>
+                        <p>Keep your browser, antivirus, and operating system updated with the latest security patches.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export & Actions -->
+            <section class="detection-card">
+                <h2>Actions</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                    <button class="btn btn-primary" onclick="exportResults()" style="width: 100%;">📥 Export Report</button>
+                    <button class="btn btn-secondary" onclick="shareAnalysis()" style="width: 100%;">📤 Share Analysis</button>
+                    <button class="btn btn-secondary" onclick="analyzeAnother()" style="width: 100%;">🔄 Analyze Another</button>
+                    <button class="btn btn-secondary" onclick="goBackToDashboard()" style="width: 100%;">🏠 Back to Dashboard</button>
+                </div>
+            </section>
+
+            <!-- Related Analyses -->
+            <section class="detection-card">
+                <h2>Related Analyses</h2>
+                <div id="relatedAnalyses" class="history-list">
+                    <p class="empty-state">No related analyses found</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Phishing Detection System. Stay safe online!</p>
+        </footer>
+    </div>
+
+    <script src="../Static/script.js"></script>
+    <script>
+        // Initialize result page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadResultsFromStorage();
+        });
+
+        function loadResultsFromStorage() {
+            try {
+                const lastResult = localStorage.getItem('lastAnalysisResult');
+                if (lastResult) {
+                    const result = JSON.parse(lastResult);
+                    displayDetailedResults(result);
+                }
+            } catch (e) {
+                console.warn('Could not load results:', e);
+            }
+        }
+
+        function displayDetailedResults(result) {
+            // Update analyzed input
+            document.getElementById('analyzedInput').textContent = result.input.substring(0, 100) + (result.input.length > 100 ? '...' : '');
+            
+            // Update risk score
+            const riskValue = result.riskScore;
+            document.getElementById('resultRiskValue').textContent = riskValue + '%';
+            
+            const riskBar = document.getElementById('resultRiskBar');
+            if (riskValue < 30) {
+                riskBar.style.background = 'linear-gradient(90deg, #22c55e, #16a34a)';
+            } else if (riskValue < 60) {
+                riskBar.style.background = 'linear-gradient(90deg, #f59e0b, #d97706)';
+            } else {
+                riskBar.style.background = 'linear-gradient(90deg, #ef4444, #dc2626)';
+            }
+            riskBar.style.width = riskValue + '%';
+            
+            // Update classification
+            const classification = result.classification;
+            document.getElementById('resultClassification').textContent = classification;
+            
+            const badge = document.getElementById('resultBadge');
+            badge.className = 'status-badge';
+            if (classification === 'SAFE') {
+                badge.classList.add('safe');
+                badge.textContent = '✓ Safe';
+            } else if (classification === 'SUSPICIOUS') {
+                badge.classList.add('warning');
+                badge.textContent = '⚠️ Suspicious';
+            } else {
+                badge.classList.add('danger');
+                badge.textContent = '✗ Dangerous';
+            }
+            
+            // Update analysis type
+            document.getElementById('analysisType').textContent = result.isUrl ? 'URL Analysis' : 'Email Analysis';
+            
+            // Update timestamp
+            document.getElementById('resultTimestamp').textContent = result.timestamp.toLocaleString();
+            
+            // Display findings
+            const findingsDiv = document.getElementById('resultFindings');
+            findingsDiv.innerHTML = '';
+            let critical = 0, warnings = 0, positive = 0;
+            
+            result.findings.forEach(finding => {
+                const div = document.createElement('div');
+                div.className = `finding-item ${finding.type}`;
+                div.textContent = finding.text;
+                findingsDiv.appendChild(div);
+                
+                if (finding.type === 'negative') critical++;
+                else if (finding.type === 'warning') warnings++;
+                else positive++;
+            });
+            
+            document.getElementById('criticalRisks').textContent = critical;
+            document.getElementById('warningRisks').textContent = warnings;
+            document.getElementById('positiveIndicators').textContent = positive;
+            
+            // Display recommendations
+            const recDiv = document.getElementById('resultRecommendations');
+            recDiv.innerHTML = '';
+            // Recommendations are already in result
+        }
+
+        function goBackToDashboard() {
+            window.location.href = '/';
+        }
+
+        function analyzeAnother() {
+            window.location.href = '/';
+        }
+
+        function exportResults() {
+            alert('Export functionality would be implemented in the full version');
+        }
+
+        function shareAnalysis() {
+            alert('Share functionality would be implemented in the full version');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet" href="../Static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛡️ Phishing Detection System</h1>
+                <p class="subtitle">Protect your emails and links from phishing attacks</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Detection Section -->
+            <section class="detection-section">
+                <div class="detection-card">
+                    <h2>URL/Email Analysis</h2>
+                    <p class="description">Paste a URL or email content to analyze it for phishing indicators</p>
+                    
+                    <div class="input-group">
+                        <textarea 
+                            id="urlInput" 
+                            class="input-field" 
+                            placeholder="Enter URL or email content here..."
+                            rows="5"></textarea>
+                        <button class="btn btn-primary" onclick="analyzeInput()">Analyze</button>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div id="loadingSpinner" class="spinner hidden"></div>
+
+                    <!-- Results Section -->
+                    <div id="resultsContainer" class="results-container hidden">
+                        <div class="result-header">
+                            <h3>Analysis Results</h3>
+                            <span id="resultStatus" class="status-badge"></span>
+                        </div>
+                        
+                        <div class="results-grid">
+                            <div id="riskScore" class="result-item">
+                                <h4>Risk Score</h4>
+                                <div class="risk-meter">
+                                    <div id="riskBar" class="risk-bar"></div>
+                                    <span id="riskValue" class="risk-value">0%</span>
+                                </div>
+                            </div>
+
+                            <div id="classification" class="result-item">
+                                <h4>Classification</h4>
+                                <p id="classificationText">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Findings -->
+                        <div class="findings-section">
+                            <h4>Detailed Findings</h4>
+                            <div id="findingsContainer" class="findings-list"></div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="recommendations-section">
+                            <h4>⚠️ Recommendations</h4>
+                            <ul id="recommendationsContainer" class="recommendations-list"></ul>
+                        </div>
+
+                        <button class="btn btn-secondary" onclick="clearResults()">Clear Results</button>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="error-message hidden"></div>
+                </div>
+            </section>
+
+            <!-- Quick Tips Section -->
+            <section class="tips-section">
+                <h2>How to Identify Phishing</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>🔗 Suspicious URLs</h3>
+                        <p>Check if the domain matches the sender. Look for slight misspellings or suspicious TLDs.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🔓 Poor Grammar</h3>
+                        <p>Phishing emails often contain spelling mistakes, strange formatting, or awkward phrasing.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>⏰ Urgency Tactics</h3>
+                        <p>Be cautious of emails demanding immediate action or threatening consequences.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🎯 Generic Greetings</h3>
+                        <p>Legitimate companies use your name. Phishing emails often say "Dear Customer" or "Dear User".</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>📧 Request for Info</h3>
+                        <p>Real companies never ask for passwords, credit cards, or sensitive data via email.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>📎 Suspicious Attachments</h3>
+                        <p>Be wary of unexpected attachments, especially .exe, .zip, or macro-enabled files.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section">
+                <h2>Recent Analyses</h2>
+                <div id="historyContainer" class="history-list">
+                    <p class="empty-state">No analysis history yet. Start by analyzing a URL or email.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Phishing Detection System. Stay safe online!</p>
+        </footer>
+    </div>
+
+    <script src="../Static/script.js"></script>
+</body>
+</html>

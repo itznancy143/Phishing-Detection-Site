@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Phishing Detection System</title>
+    <link rel="stylesheet" href="../Static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛡️ Phishing Detection System</h1>
+                <p class="subtitle">Advanced Security Analysis Dashboard</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button class="logout-btn" onclick="goToSettings()">⚙️ Settings</button>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="detection-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <h2>Welcome back! 👋</h2>
+                        <p class="description">You have completed <strong id="analysisCount">0</strong> analyses so far. Continue protecting your emails and links.</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 28px; font-weight: 700; color: #2563eb;" id="lastAnalysisTime">-</p>
+                        <p style="font-size: 12px; color: #cbd5e1;">Last analysis</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="detection-card">
+                <h2>Quick Statistics</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="background: #0f172a; padding: 20px; border-radius: 8px; border-left: 4px solid #22c55e;">
+                        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 10px;">SAFE ITEMS</p>
+                        <p style="font-size: 28px; font-weight: 700; color: #86efac;" id="safeCount">0</p>
+                    </div>
+                    
+                    <div style="background: #0f172a; padding: 20px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 10px;">SUSPICIOUS ITEMS</p>
+                        <p style="font-size: 28px; font-weight: 700; color: #fcd34d;" id="suspiciousCount">0</p>
+                    </div>
+                    
+                    <div style="background: #0f172a; padding: 20px; border-radius: 8px; border-left: 4px solid #ef4444;">
+                        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 10px;">DANGEROUS ITEMS</p>
+                        <p style="font-size: 28px; font-weight: 700; color: #fca5a5;" id="dangerousCount">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detection Section -->
+            <section class="detection-card">
+                <h2>New Analysis</h2>
+                <p class="description">Paste a URL or email content to analyze it for phishing indicators</p>
+                
+                <div class="input-group">
+                    <textarea 
+                        id="urlInput" 
+                        class="input-field" 
+                        placeholder="Enter URL or email content here..."
+                        rows="5"></textarea>
+                    <button class="btn btn-primary" onclick="analyzeInput()">Analyze Now</button>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="spinner hidden"></div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message hidden"></div>
+            </section>
+
+            <!-- Tips Section -->
+            <section class="tips-section">
+                <h2>How to Identify Phishing</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>🔗 Suspicious URLs</h3>
+                        <p>Check if the domain matches the sender. Look for slight misspellings or suspicious TLDs.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🔓 Poor Grammar</h3>
+                        <p>Phishing emails often contain spelling mistakes, strange formatting, or awkward phrasing.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>⏰ Urgency Tactics</h3>
+                        <p>Be cautious of emails demanding immediate action or threatening consequences.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>🎯 Generic Greetings</h3>
+                        <p>Legitimate companies use your name. Phishing emails often say "Dear Customer" or "Dear User".</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>📧 Request for Info</h3>
+                        <p>Real companies never ask for passwords, credit cards, or sensitive data via email.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>📎 Suspicious Attachments</h3>
+                        <p>Be wary of unexpected attachments, especially .exe, .zip, or macro-enabled files.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Analysis History -->
+            <section class="history-section">
+                <h2>Recent Analyses</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <p class="description">Your last 10 analyses</p>
+                    <button class="btn btn-secondary" style="width: auto; padding: 6px 12px; font-size: 13px;" onclick="clearAllHistory()">Clear History</button>
+                </div>
+                <div id="historyContainer" class="history-list">
+                    <p class="empty-state">No analysis history yet. Start by analyzing a URL or email.</p>
+                </div>
+            </section>
+
+            <!-- Learning Resources -->
+            <section class="detection-card">
+                <h2>📚 Learning Resources</h2>
+                <p class="description">Expand your knowledge about cybersecurity and phishing prevention</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                    <a href="#" class="tip-card" style="text-decoration: none; display: block;">
+                        <h3>Phishing Basics</h3>
+                        <p>Learn the fundamentals of phishing attacks and how they work.</p>
+                        <p style="color: #2563eb; margin-top: 10px; font-size: 12px;">Read More →</p>
+                    </a>
+                    
+                    <a href="#" class="tip-card" style="text-decoration: none; display: block;">
+                        <h3>Email Security</h3>
+                        <p>Understand email authentication protocols like SPF, DKIM, and DMARC.</p>
+                        <p style="color: #2563eb; margin-top: 10px; font-size: 12px;">Read More →</p>
+                    </a>
+                    
+                    <a href="#" class="tip-card" style="text-decoration: none; display: block;">
+                        <h3>Incident Response</h3>
+                        <p>Steps to take if you've been targeted by a phishing attack.</p>
+                        <p style="color: #2563eb; margin-top: 10px; font-size: 12px;">Read More →</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Phishing Detection System. Stay safe online!</p>
+        </footer>
+    </div>
+
+    <script src="../Static/script.js"></script>
+    <script>
+        // Dashboard-specific initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDashboardStats();
+            updateHistoryDisplay();
+            setInterval(updateDashboardStats, 60000); // Update stats every minute
+        });
+
+        function updateDashboardStats() {
+            try {
+                const history = JSON.parse(localStorage.getItem('phishingHistory') || '[]');
+                
+                document.getElementById('analysisCount').textContent = history.length;
+                
+                let safeCount = 0, suspiciousCount = 0, dangerousCount = 0;
+                
+                history.forEach(item => {
+                    if (item.classification === 'SAFE') safeCount++;
+                    else if (item.classification === 'SUSPICIOUS') suspiciousCount++;
+                    else if (item.classification === 'DANGEROUS') dangerousCount++;
+                });
+                
+                document.getElementById('safeCount').textContent = safeCount;
+                document.getElementById('suspiciousCount').textContent = suspiciousCount;
+                document.getElementById('dangerousCount').textContent = dangerousCount;
+                
+                if (history.length > 0) {
+                    document.getElementById('lastAnalysisTime').textContent = 'Just now';
+                }
+            } catch (e) {
+                console.warn('Could not update stats:', e);
+            }
+        }
+
+        function goToSettings() {
+            window.location.href = '/settings';
+        }
+
+        function clearAllHistory() {
+            if (confirm('Are you sure you want to clear all analysis history? This action cannot be undone.')) {
+                localStorage.removeItem('phishingHistory');
+                updateDashboardStats();
+                updateHistoryDisplay();
+                alert('History cleared successfully');
+            }
+        }
+    </script>
+</body>
+</html>
